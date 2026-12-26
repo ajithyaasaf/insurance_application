@@ -17,6 +17,7 @@ import {
     HiOutlineCalculator,
     HiOutlineClock,
     HiOutlineTag,
+    HiOutlineClipboardCheck,
 } from 'react-icons/hi';
 
 import GlobalSearch from '../components/ui/GlobalSearch';
@@ -29,6 +30,7 @@ const navItems = [
     { to: '/leads', icon: HiOutlineTrendingUp, label: 'Leads' },
     { to: '/customers', icon: HiOutlineUsers, label: 'Customers' },
     { to: '/policies', icon: HiOutlineDocumentText, label: 'Policies' },
+    { to: '/document-status', icon: HiOutlineClipboardCheck, label: 'Document Status' },
     { to: '/payments', icon: HiOutlineCreditCard, label: 'Payments' },
     { to: '/claims', icon: HiOutlineShieldCheck, label: 'Claims' },
     { to: '/follow-ups', icon: HiOutlinePhone, label: 'Follow-ups' },
@@ -92,7 +94,7 @@ const AppLayout: React.FC = () => {
                         {navItems
                             .filter(item => {
                                 if (user?.role === 'staff') {
-                                    return !['/commissions', '/offers'].includes(item.to);
+                                    return !['/commissions', '/offers', '/document-status'].includes(item.to);
                                 }
                                 return true;
                             })
